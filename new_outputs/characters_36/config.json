@@ -1,0 +1,30 @@
+{
+ "source": "art/dcwfpgm-9271dba2-c994-455d-99fd-3624cfc5a6f7.png",
+ "unit": 10,
+ "offset": [
+  0,
+  0
+ ],
+ "grid": {
+  "cols": 6,
+  "rows": 6,
+  "origin": [
+   0,
+   0
+  ],
+  "pitch": [
+   9,
+   9
+  ],
+  "tile": [
+   8,
+   8
+  ]
+ },
+ "sheet_cols": 6,
+ "sheet_bg": [
+  170,
+  170,
+  190
+ ]
+}

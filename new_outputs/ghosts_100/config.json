@@ -1,0 +1,33 @@
+{
+ "source": "art/100-8x8-pixel-art-ghosts-and-other-creatures-by-me-v0-9i0xqifvgspd1.webp",
+ "unit": 4.66,
+ "offset": [
+  3.12,
+  0.79
+ ],
+ "bg": [
+  [
+   255,
+   255,
+   255
+  ]
+ ],
+ "grid": {
+  "cols": 10,
+  "rows": 10,
+  "origin": [
+   10,
+   15
+  ],
+  "pitch": [
+   12,
+   11
+  ],
+  "tile": [
+   8,
+   8
+  ]
+ },
+ "sheet_cols": 10,
+ "merge": 40
+}

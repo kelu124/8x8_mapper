@@ -6,10 +6,14 @@ per Pokémon plus PNG renders.
 ## Run
 
 ```
-python3 pokemap.py          # regenerates everything under outputs/
+python3 pokemap.py          # Pokémon sheets -> outputs/
+python3 extract8.py [key]   # other sheets  -> new_outputs/<key>/
+python3 extract8.py --measure art/<image>   # guess art-pixel size + phase
 ```
 
-Sheet layouts live in the `SHEETS` dict in `pokemap.py`. `test.ipynb` is the
+Pokémon sheet layouts live in the `SHEETS` dict in `pokemap.py`; every other
+sheet has its own `new_outputs/<key>/config.json` (options documented at the
+top of `extract8.py`). `test.ipynb` is the
 original exploratory notebook (LANCZOS resize — superseded by `pokemap.py`).
 
 ## Layout
@@ -23,7 +27,12 @@ original exploratory notebook (LANCZOS resize — superseded by `pokemap.py`).
 - `outputs/<sheet>/png/NNN_name.png` (8x8 RGBA), `png_x16/` (128x128 nearest),
   `sheet.png` (contact sheet — compare it with the source image after changes).
 
-## Sheets
+- `new_outputs/<key>/` — one folder per non-Pokémon sheet: `config.json`,
+  `sprites_8x8.json` (`{source, format, sheet_palette, sprites}`, all
+  `name: null`), `png/NNN.png`, `png_x16/`, `sheet.png`, and
+  `art_pixels.png` (sheet at 1 px per art px, background in magenta).
+
+## Pokémon sheets (`outputs/`)
 
 | key | source | layout | notes |
 |---|---|---|---|
@@ -31,6 +40,31 @@ original exploratory notebook (LANCZOS resize — superseded by `pokemap.py`).
 | `kanto` | `6q13qraf7e191.png` (r/PixelArt uwmud1) | grid 10 cols, origin (20,0), pitch 100, 10 px/art px | lossless original of `kanto-pokémon-sprites-8x8-v0-6q13qraf7e191.webp`; 40 colours |
 | `paldea` | `images.jpeg` | 12x12 opaque tiles, found from dark gutters | 139 tiles ≠ 120 Gen 9 Pokémon → numbered, `name: null`; small JPEG, `merge=70` |
 | `alt151` | `e483328b4a83dc325eac4f3f459d20d7.jpg` | free-form, 8 px/art px, row band every 10 art px | sprites up to 13x9, cut per row then centred + nearest-sampled to 8x8; no Krabby/Kingler (149 entries, keyed by Pokédex id); white parts (Seel, Dewgong) lost on white page; rows 7, 9, 11 use hand-set `cuts` |
+
+## Other sheets (`new_outputs/`)
+
+| key | source (`art/`) | sprites | cut |
+|---|---|---|---|
+| `4apd_cute_items` | `4apd2lzlv1c61.jpg` | 113 | 8x8 tiles, checker bg |
+| `cute_items_webp` | `cute-8x8-…4apd2lzlv1c61.webp` | 113 | smaller copy of the above |
+| `animal_faces` | `9e5e0088…f76e9.jpg` | 39 | grid; back-arrow button masked |
+| `characters_100` | `g8ypig6ybwl41.png` | 100 | grid; black bg (black pixels lost); signature masked |
+| `characters_36` | `dcwfpgm-….png` | 36 | 8x8 tiles, alpha bg |
+| `characters_grey` | `capture_0.png` | 80 | 8x8 tiles; bottom row cut off in the source |
+| `characters_khaki` | `images (1).jpeg` | 56 | 8x8 tiles |
+| `emoji_animals` / `emoji_people` / `emoji_travel` | `animals-and-nature.jpeg`, `people.jpeg`, `travel-and-places.jpeg` (really PNGs) | 116 / 181 / 52 | unit 1, 8x8 tiles, alpha bg |
+| `fantasy_small` | `101dd7f8…31333.jpg` | 32 | grid, fractional pitch |
+| `farm_animals_16` | `ql9z0pp2s2aa1.png` | 16 | grid |
+| `ghosts_100` | `100-8x8-…ghosts….webp` | 100 | 8x8 tiles; white fills lost on the white page |
+| `ghosts_100_banner` | `IVeOJO7G….png` | 96 | grid; backdrop + title masked; 96, not 100 |
+| `hlvlwk_characters` | `hlvlwk2khli61.jpg` | 72 | grid; 1 sprite 9 wide, forced |
+| `icons_64` | `DoJyAHqXgAA1VJm.jpeg` | 64 | 8x8 tiles, black bg |
+| `images_png_animals` | `images.png` | 16 | grid (cells 10 px, sprites ≤ 9) |
+| `invaders_16` / `invaders_16_small` | `1000_F_86554402….jpg`, `collection-funny-retro-monsters….webp` | 16 / 16 | 8x8 tiles; identical results |
+| `mixed_dense` | `70ac1b16….jpg` | 103 | 8x8 tiles; tile 40 is a white ghost, mostly lost |
+
+Not processed: `g8ypig6ybwl41 (1).png` (byte-identical copy) and
+`kanto-pokémon-…webp` (lossy copy of `kanto`).
 
 ## Gotchas
 

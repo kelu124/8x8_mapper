@@ -1,0 +1,38 @@
+{
+ "source": "art/9e5e00887756c309150e5ebfcc0f76e9.jpg",
+ "unit": [
+  8.96,
+  8.7
+ ],
+ "offset": [
+  3.16,
+  1.1
+ ],
+ "mask_out": [
+  [
+   0,
+   0,
+   64,
+   16
+  ]
+ ],
+ "grid": {
+  "cols": 5,
+  "rows": 8,
+  "origin": [
+   4,
+   17
+  ],
+  "pitch": [
+   12,
+   9
+  ]
+ },
+ "sheet_cols": 5,
+ "bg_dist": 30,
+ "sheet_bg": [
+  170,
+  170,
+  190
+ ]
+}

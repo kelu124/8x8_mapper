@@ -1,0 +1,9 @@
+{
+ "source": "art/g8ypig6ybwl41.png",
+ "unit": 6.0,
+ "offset": [0, 0],
+ "bg": [[0, 0, 0]],
+ "mask_out": [[100, 122, 128, 128]],
+ "grid": {"cols": 10, "rows": 10, "origin": [6, 6], "pitch": [12, 12]},
+ "sheet_cols": 10
+}

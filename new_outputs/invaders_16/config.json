@@ -1,0 +1,11 @@
+{
+ "source": "art/1000_F_86554402_AO6ZBausHB9CbRmwfNcStIxRf1isJIIK.jpg",
+ "unit": [17.72, 16.56],
+ "offset": [2.80, 2.78],
+ "bg": [[255, 255, 255]],
+ "bg_dist": 200,
+ "merge": 60,
+ "mask_out": [[0, 0, 4, 60]],
+ "grid": {"cols": 4, "rows": 4, "origin": [6, 8], "pitch": [12, 12], "tile": [8, 8]},
+ "sheet_cols": 4
+}

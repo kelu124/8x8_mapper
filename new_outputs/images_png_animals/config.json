@@ -1,0 +1,21 @@
+{
+ "source": "art/images.png",
+ "unit": 9.3,
+ "offset": [
+  7.28,
+  7.28
+ ],
+ "grid": {
+  "cols": 4,
+  "rows": 4,
+  "origin": [
+   9,
+   8
+  ],
+  "pitch": [
+   10,
+   10
+  ]
+ },
+ "sheet_cols": 4
+}

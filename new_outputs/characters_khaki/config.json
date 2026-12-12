@@ -1,0 +1,39 @@
+{
+ "source": "art/images (1).jpeg",
+ "unit": 6.72,
+ "offset": [
+  1.74,
+  1.12
+ ],
+ "bg": [
+  [
+   158,
+   131,
+   76
+  ]
+ ],
+ "bg_dist": 40,
+ "grid": {
+  "cols": 8,
+  "rows": 7,
+  "origin": [
+   1,
+   5
+  ],
+  "pitch": [
+   8,
+   8
+  ],
+  "tile": [
+   8,
+   8
+  ]
+ },
+ "sheet_bg": [
+  32,
+  40,
+  56
+ ],
+ "sheet_cols": 8,
+ "merge": 40
+}

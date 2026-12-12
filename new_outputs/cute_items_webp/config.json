@@ -1,0 +1,49 @@
+{
+ "source": "art/cute-8x8-pixel-art-with-max-3-colours-per-sprite-with-the-v0-4apd2lzlv1c61.webp",
+ "unit": 7.12,
+ "offset": [
+  6.01,
+  6.08
+ ],
+ "bg": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   40,
+   24,
+   40
+  ],
+  [
+   20,
+   2,
+   20
+  ]
+ ],
+ "bg_dist": 45,
+ "grid": {
+  "cols": 15,
+  "rows": 8,
+  "origin": [
+   1,
+   1
+  ],
+  "pitch": [
+   10,
+   10
+  ],
+  "tile": [
+   8,
+   8
+  ]
+ },
+ "sheet_bg": [
+  32,
+  16,
+  32
+ ],
+ "sheet_cols": 15,
+ "merge": 55
+}

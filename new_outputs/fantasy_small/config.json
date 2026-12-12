@@ -1,0 +1,9 @@
+{
+ "source": "art/101dd7f890b2b83332cc18fb9c531333.jpg",
+ "unit": 4.02,
+ "offset": [3.48, 3.44],
+ "bg": [[255, 255, 255]],
+ "merge": 60,
+ "grid": {"cols": 6, "rows": 6, "origin": [0, 0], "pitch": [9.33, 9.5]},
+ "sheet_cols": 6
+}

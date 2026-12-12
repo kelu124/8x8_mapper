@@ -1,0 +1,30 @@
+{
+ "source": "art/people.jpeg",
+ "unit": 1,
+ "offset": [
+  0,
+  0
+ ],
+ "grid": {
+  "cols": 14,
+  "rows": 13,
+  "origin": [
+   0,
+   0
+  ],
+  "pitch": [
+   8,
+   8
+  ],
+  "tile": [
+   8,
+   8
+  ]
+ },
+ "sheet_bg": [
+  255,
+  0,
+  255
+ ],
+ "sheet_cols": 14
+}

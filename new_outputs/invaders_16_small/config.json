@@ -1,0 +1,10 @@
+{
+ "source": "art/collection-funny-retro-monsters-8x8-260nw-294070400.webp",
+ "unit": [4.611, 4.306],
+ "offset": [0.89, 0.83],
+ "bg": [[255, 255, 255]],
+ "bg_dist": 200,
+ "merge": 120,
+ "grid": {"cols": 4, "rows": 4, "origin": [6, 8], "pitch": [12, 12], "tile": [8, 8]},
+ "sheet_cols": 4
+}

@@ -1,0 +1,10 @@
+{
+ "source": "art/ql9z0pp2s2aa1.png",
+ "unit": 10,
+ "offset": [0, 0],
+ "bg": [[62, 59, 102], [74, 87, 134]],
+ "bg_dist": 30,
+ "grid": {"cols": 4, "rows": 4, "origin": [2, 2], "pitch": [10, 10]},
+ "sheet_bg": [62, 59, 102],
+ "sheet_cols": 4
+}
