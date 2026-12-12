@@ -1,0 +1,9 @@
+{
+ "source": "art/05c2d188-7baa-4705-aa9e-09d8e1d28dff.avif",
+ "unit": 15.61,
+ "offset": [12.56, 12.73],
+ "bg": [[0, 0, 0]],
+ "grid": {"cols": 4, "rows": 7, "origin": [2, 6], "pitch": [12, 9]},
+ "sheet_cols": 4,
+ "sheet_bg": [40, 90, 160]
+}

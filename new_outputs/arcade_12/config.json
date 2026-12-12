@@ -1,0 +1,53 @@
+{
+ "source": "art/8-bit-arcade-game-elements-260nw-2438148645.webp",
+ "unit": [
+  4.894,
+  4.878
+ ],
+ "offset": [
+  4.17,
+  1.41
+ ],
+ "bg": [
+  [
+   200,
+   201,
+   197
+  ],
+  [
+   255,
+   255,
+   255
+  ]
+ ],
+ "bg_dist": 60,
+ "merge": 60,
+ "mask_out": [
+  [
+   0,
+   50,
+   69,
+   58
+  ]
+ ],
+ "grid": {
+  "cols": 4,
+  "rows": 3,
+  "origin": [
+   4,
+   4
+  ],
+  "pitch": [
+   15,
+   13
+  ],
+  "join": 1
+ },
+ "sheet_cols": 4,
+ "sheet_bg": [
+  240,
+  160,
+  60
+ ],
+ "note": "Sprites sit at non-integer spacing (vector art downscaled): x phase varies by up to ~0.35 art px between columns; one unit/offset still samples every sprite correctly (checked against the source). 7 of 12 sprites exceed 8x8 (up to 9x10) and are forced by nearest sampling, which drops rows/columns."
+}

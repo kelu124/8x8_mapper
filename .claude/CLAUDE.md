@@ -64,7 +64,17 @@ original exploratory notebook (LANCZOS resize — superseded by `pokemap.py`).
 | `invaders_16` / `invaders_16_small` | `1000_F_86554402….jpg`, `collection-funny-retro-monsters….webp` | 16 / 16 | 8x8 tiles; identical results |
 | `mixed_dense` | `70ac1b16….jpg` | 103 | 8x8 tiles, despeckled; tile 40 ghost hollow (open outline) |
 
-Not processed: `g8ypig6ybwl41 (1).png` (byte-identical copy) and
+| `invaders_28_white` | `05c2d188-….avif` | 28 | grid 4x7; white on black, eyes are holes; all 9 wide → forced, detail lost |
+| `invaders_9_colour` | `istockphoto-927374536-612x612.jpg` | 9 | each invader at its own scale → `repack.py` resamples into `repacked.png` (1 px/art px) first |
+| `glyphs_1bit` | `6144dce5….jpg` | 137 | 16x9 8x8 tiles, 1-bit black, "1" label masked |
+| `arcade_12` | `8-bit-arcade-game-elements-….webp` | 12 | grid 4x3, stock caption masked; 7 sprites up to 9x10 forced (2, 8, 9, 11 damaged) |
+| `hlvlwk_characters_webp` | `spider-man-and-71-more-…hlvlwk2khli61.webp` | 72 | smaller copy of `hlvlwk_characters`; same masks, colours differ slightly |
+| `icons_100` | `CSHLy-jVEAQiY8q.png` | 100 | 10x10 8x8 tiles, PICO-8 on black; `fill_enclosed` + per-pixel `mask_out` keeps deliberate holes |
+| `dragon_ball_30` | `pixel-eyes-8x8-dragon-ball-characters.jpeg` | 30 | grid 6x5 via `source_padded.png` (JPEG cut at top/bottom); 29 forced from up to 10x12 |
+| `pmlomb_1bit_set` | `pmlomb8x81bitset_x300.png` | 251 | 12x21 8x8 tiles, 1-bit white on black; title masked; multi-tile pieces cut per tile |
+
+Not processed: `g8ypig6ybwl41 (1).png`, `images (2).jpeg` and
+`dcwfpgm-… (1).png` (identical copies), and
 `kanto-pokémon-…webp` (lossy copy of `kanto`).
 
 ## Gotchas

@@ -1,0 +1,12 @@
+{
+ "source": "art/6144dce516c342b326847635ebfea630.jpg",
+ "unit": 5.0,
+ "offset": [0.0, -0.68],
+ "bg": [[255, 255, 255]],
+ "bg_dist": 380,
+ "merge": 150,
+ "mask_out": [[0, 0, 8, 8]],
+ "grid": {"cols": 16, "rows": 9, "origin": [0, 0], "pitch": [8, 8], "tile": [8, 8]},
+ "sheet_bg": [255, 200, 0],
+ "sheet_cols": 16
+}

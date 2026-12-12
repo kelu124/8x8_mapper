@@ -1,0 +1,9 @@
+{
+ "source": "art/spider-man-and-71-more-characters-8x8-inspired-by-johan-v0-hlvlwk2khli61.webp",
+ "unit": 10.56,
+ "offset": [1.44, 3.88],
+ "bg": [[0, 0, 0]],
+ "grid": {"cols": 9, "rows": 8, "origin": [2, 1], "pitch": [11, 12]},
+ "sheet_cols": 9,
+ "sheet_bg": [60, 90, 160]
+}

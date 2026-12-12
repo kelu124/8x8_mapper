@@ -1,0 +1,10 @@
+{
+ "source": "new_outputs/invaders_9_colour/repacked.png",
+ "note": "Original: art/istockphoto-927374536-612x612.jpg. Each invader there has its own art-pixel size (16 or ~18.3 px) and phase, so repack.py samples each one separately (median of the inner half of each cell) into repacked.png at one pixel per art pixel, pitch 10.",
+ "unit": 1,
+ "offset": [0, 0],
+ "bg": [[17, 43, 60]],
+ "grid": {"cols": 3, "rows": 3, "origin": [0, 0], "pitch": [10, 10]},
+ "sheet_cols": 3,
+ "sheet_bg": [120, 120, 120]
+}
