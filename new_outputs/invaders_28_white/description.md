@@ -21,7 +21,8 @@ the black page is treated as transparent. Eyes and gaps are holes that show
 the page through, so they stay transparent.
 
 **Caveats:** every invader is 9 art pixels wide (9x6, or 9x7 for ids 25–28).
-All 28 were forced to 8x8, with `native_size` recorded: each one is centred
-on a 9x9 canvas and nearest-sampled. This drops one column and usually one row.
-Symmetry is lost and some details vanish. For example, id 1 loses its row of
-eye holes. Treat these sprites as approximations of the source.
+All 28 are fitted to 8x8 by trimming (`"trim": true`, `native_size`
+recorded). The least informative column, usually the middle one, is deleted,
+so each invader stays symmetric and keeps its eyes, antennae and legs, but
+drops 1–3 pixels of its centre detail (for example the middle eye of id 1).
+The height already fits, so no row is lost.

@@ -33,9 +33,12 @@ format. Pipeline details, sheet layouts and gotchas are in
 3. Background = median colour of the image; cells within `BG_DIST` of it
    become transparent. Opaque-tile sheets keep every pixel (`transparent=False`).
 4. Prefer the lossless original of a sheet over a webp/JPEG copy.
-5. Sprites larger than 8x8: crop to their bounding box, centre on a square
-   canvas (side = max(w, h, 8)), nearest-sample to 8x8, record `native_size`.
-   Ask before choosing between this, keeping the native size, or skipping.
+5. Sprites larger than 8x8: crop to their bounding box, record
+   `native_size`, then trim (`"trim": true` in `extract8.py`): delete, per
+   axis, the columns/rows that best repeat a neighbour, keeping left-right
+   symmetry. The user chose this over nearest-sampling, which deletes the same
+   number of lines blindly (and, on a square canvas, rows that already fit).
+   `alt151` (pokemap.py) still uses the older centre + nearest-sample fit.
 6. Missing or unidentifiable sprites: leave them out or number them; say so in
    the notes rather than inventing data.
 7. After any change, compare `sheet.png` with the source image by eye, and

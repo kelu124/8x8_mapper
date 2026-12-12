@@ -2,12 +2,37 @@
  "source": "new_outputs/dragon_ball_30/source_padded.png",
  "note": "source_padded.png = art/pixel-eyes-8x8-dragon-ball-characters.jpeg decoded and pasted unchanged on an 8 px white margin (lossless PNG). The original JPEG is cropped through the top art-pixel row (hair tips) and the bottom one (feet of row 5); extract8 only samples whole art pixels inside the image, so the margin is needed to keep them. Offset is in padded coordinates (original offset -0.65).",
  "unit": 8.15,
- "offset": [7.35, 7.35],
- "bg": [[255, 255, 255]],
- "grid": {"cols": 6, "rows": 5, "origin": [2.1, 0], "pitch": [9.9, 13]},
+ "offset": [
+  7.35,
+  7.35
+ ],
+ "bg": [
+  [
+   255,
+   255,
+   255
+  ]
+ ],
+ "grid": {
+  "cols": 6,
+  "rows": 5,
+  "origin": [
+   2.1,
+   0
+  ],
+  "pitch": [
+   9.9,
+   13
+  ]
+ },
  "sheet_cols": 6,
  "merge": 40,
  "fill_enclosed": true,
  "despeckle": 90,
- "sheet_bg": [150, 160, 190]
+ "sheet_bg": [
+  150,
+  160,
+  190
+ ],
+ "trim": true
 }

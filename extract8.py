@@ -35,8 +35,10 @@ Method (same rules as pokemap.py):
    holding its centre, so sprites overhanging their cell stay whole.
 4. Fit to 8x8: content is cropped and centred, except in exact 8x8 tiles,
    where it keeps its place.
-   Content larger than 8x8 is centred on a square canvas and nearest-sampled
-   to 8x8, with `native_size` recorded.
+   Content larger than 8x8 records `native_size` and is fitted either by
+   `"trim": true` (delete the columns/rows that best repeat a neighbour, per
+   axis, keeping symmetry: preferred) or, by default, by centring on a square
+   canvas and nearest-sampling to 8x8.
 5. Palette: greedy merge (`merge`, default 28), max 36 colours per sprite.
    `despeckle` (a colour distance, e.g. 90) folds JPEG fringe colours used by
    1-2 pixels of a sprite into an adjacent, similar colour.
@@ -210,8 +212,54 @@ def reading_order(boxes, row_tol):
     return out
 
 
-def fit8(col, m, centre):
-    """Return 8x8 colours, 8x8 mask, native [w, h] (None if it already fits)."""
+def line_cost(col, m, axis, k, same=60):
+    """Pixels lost by deleting column (axis=1) or row (axis=0) k: how much it
+    differs from its closest neighbour (mask differs, or colours > same)."""
+    take = lambda i: (np.take(m, i, axis), np.take(col, i, axis))
+    mk, ck = take(k)
+    costs = []
+    for j in (k - 1, k + 1):
+        if 0 <= j < m.shape[axis]:
+            mj, cj = take(j)
+            diff = (mk != mj) | (mk & mj & (np.abs(ck - cj).sum(-1) > same))
+            costs.append(int(diff.sum()))
+    return min(costs) if costs else int(mk.sum())
+
+
+def asym(m):
+    return int((m != m[:, ::-1]).sum())
+
+
+def trim(col, m):
+    """Delete the least informative whole columns/rows until the content fits
+    8x8, one axis at a time (a 9x6 sprite only loses a column).
+
+    Nearest-sampling n -> 8 also deletes n - 8 lines, but evenly spaced and
+    blind; here each deleted line is the one that best repeats a neighbour,
+    with a penalty for breaking left-right symmetry and ties going to the
+    middle, so 9-wide pixel art keeps its eyes, legs and symmetry."""
+    while m.shape[1] > 8 or m.shape[0] > 8:
+        best = None
+        for axis in (1, 0):
+            if m.shape[axis] <= 8:
+                continue
+            n = m.shape[axis]
+            for k in range(n):
+                c = line_cost(col, m, axis, k)
+                sym = asym(np.delete(m, k, axis)) - asym(m) if axis == 1 else 0
+                key = (c + max(sym, 0) / 2, abs(k - (n - 1) / 2))
+                if best is None or key < best[0]:
+                    best = (key, axis, k, c)
+        _, axis, k, _ = best
+        m, col = np.delete(m, k, axis), np.delete(col, k, axis)
+    return col, m
+
+
+def fit8(col, m, centre, use_trim=False):
+    """Return 8x8 colours, 8x8 mask, native [w, h] (None if it already fits).
+
+    With use_trim, oversized content is trimmed (see trim) instead of being
+    nearest-sampled on a square canvas."""
     h, w = m.shape
     if not m.any():
         return None
@@ -223,12 +271,15 @@ def fit8(col, m, centre):
     col, m = col[ys.min():ys.max() + 1, xs.min():xs.max() + 1], \
         m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     h, w = m.shape
+    native = [int(w), int(h)] if max(h, w) > 8 else None
+    if native and use_trim:
+        col, m = trim(col, m)
+        h, w = m.shape
     n = max(h, w, 8)
     cc, cm = np.zeros((n, n, 3)), np.zeros((n, n), bool)
     oy, ox = (n - h) // 2, (n - w) // 2
     cc[oy:oy + h, ox:ox + w], cm[oy:oy + h, ox:ox + w] = col, m
     pick = ((np.arange(8) + .5) * n / 8).astype(int)
-    native = [int(w), int(h)] if n > 8 else None
     return cc[pick][:, pick], cm[pick][:, pick], native
 
 
@@ -304,7 +355,7 @@ def run(key):
                     x0, y0, x1, y1 = cx0, cy0, cx0 + 8, cy0 + 8
                 cm = np.zeros((y1 - y0, x1 - x0), bool)
                 cm[ys - y0, xs - x0] = True
-                pieces.append(fit8(s[y0:y1, x0:x1], cm, not keep))
+                pieces.append(fit8(s[y0:y1, x0:x1], cm, not keep, cfg.get("trim")))
     else:
         b = cfg.get("blobs", {})
         boxes = reading_order([bbox(*p) for p in components(m, b.get("join", 1))],
@@ -312,7 +363,7 @@ def run(key):
         boxes = [x for x in boxes if (x[2] - x[0]) * (x[3] - x[1]) >= b.get("min_area", 4)]
         for i, (x0, y0, x1, y1) in enumerate(boxes, 1):
             if i not in skip:
-                pieces.append(fit8(s[y0:y1, x0:x1], m[y0:y1, x0:x1], True))
+                pieces.append(fit8(s[y0:y1, x0:x1], m[y0:y1, x0:x1], True, cfg.get("trim")))
     pieces = [p for p in pieces if p is not None]
     grids = np.array([p[0] for p in pieces])
     masks = np.array([p[1] for p in pieces])

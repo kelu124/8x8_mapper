@@ -25,11 +25,11 @@ are deliberate negative space, so they stay transparent.
 
 **Caveats:**
 - 7 of the 12 sprites are larger than 8x8 in the source: 2 is 9x7, 8 is
-  9x8, 6 and 10 are 9x9, 9 and 11 are 7x10 and 12 is 9x10. They were forced
-  to 8x8 by nearest sampling (`native_size`), which drops whole rows or
-  columns and damages these simple shapes. The windows of 2 are lost, the
-  porthole row of 8 is thinned,
-  and the rockets 9 and 11 come out broken. The native-size art is in
+  9x8, 6 and 10 are 9x9, 9 and 11 are 7x10 and 12 is 9x10. They are fitted to
+  8x8 by trimming (`"trim": true`, `native_size` recorded): the rows and
+  columns that best repeat a neighbour are deleted, with symmetry kept. The
+  windows of 2, the portholes of 8 and the rockets 9 and 11 survive intact;
+  the rockets are only a little shorter. The native-size art is in
   `art_pixels.png`.
 - The source is a small lossy webp, but the image is only two flat colours,
   so the art pixels read cleanly.

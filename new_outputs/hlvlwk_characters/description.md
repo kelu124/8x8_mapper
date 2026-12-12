@@ -48,7 +48,7 @@ background is treated as transparent.
 - Black means background, so black details inside a sprite (pupils, such as
   the South Park eyes, and dark gaps) are transparent holes (35 enclosed
   one-pixel holes on the sheet).
-- Sprite 52 (the big brown brute) is 9x8 in the source and was forced to
-  8x8 by nearest sampling (`native_size` [9, 8]), so a column is lost.
+- Sprite 52 (the big brown brute) is 9x8 in the source and is fitted to
+  8x8 by trimming its least informative column (`native_size` [9, 8]).
 - The source is a JPEG, so artefacts were merged into the nearest colour.
   Shades that are very close may have merged too.

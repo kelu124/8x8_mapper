@@ -36,10 +36,11 @@ white page is treated as transparent; white areas enclosed by a sprite are
 kept.
 
 **Caveats:**
-- 29 of the 30 sprites are larger than 8x8 (only id 5 fits). They are forced
-  to 8x8 by nearest sampling, and `native_size` is recorded. This loses
-  detail: eye pixels, belts and hands drop out or move on several sprites
-  (for example ids 2, 4, 15 and 27), so the 8x8 versions are rough.
+- 29 of the 30 sprites are larger than 8x8 (only id 5 fits). They are fitted
+  to 8x8 by trimming (`"trim": true`, `native_size` recorded): up to 2
+  columns and 4 rows that best repeat a neighbour are deleted, mostly torso
+  and leg rows, so faces and eyes are kept. The bodies come out shorter and
+  stockier than the source.
 - White details that touch the page (the white parts of capes, hair and
   clothes on ids 3, 8, 10, 17, 18 and 24) count as background unless they are
   enclosed. Their outer edges are therefore approximate.

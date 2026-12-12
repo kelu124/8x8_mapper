@@ -30,5 +30,5 @@ outline. The flat black background is treated as transparent.
   compression, for example `#fefffe` against `#fdfefc` and `#e37433`
   against `#f26e13`. The sheet palettes are ordered differently too.
 - As in `hlvlwk_characters`, black details inside a sprite (pupils, dark
-  gaps) are transparent holes. Sprite 52 is 9x8 in the source and was
-  forced to 8x8 (`native_size` [9, 8]).
+  gaps) are transparent holes. Sprite 52 is 9x8 in the source and is
+  fitted to 8x8 by trimming one column (`native_size` [9, 8]).
