@@ -30,9 +30,10 @@ franchise, one row per group:
 **Layout:** 100 sprites, read row by row from a 10 x 10 grid. All cells are
 filled.
 
-**Style and palette:** 15 colours: the PICO-8 palette without its black,
-which is the background. Sprites use 3–13 colours each, usually 6–9. The
+**Style and palette:** the 16-colour PICO-8 palette. Black is the background,
+but enclosed black (eyes, outlines) is kept. Sprites use 4–14 colours each, usually 6–9. The
 characters are drawn in profile or three-quarter view with no outline.
 
-**Caveats:** black is the background, so any black detail (eyes, hair
-shadow) is transparent.
+**Caveats:** black is the background colour; black enclosed inside a sprite
+is kept (`fill_enclosed`), but black on a sprite's outer edge (e.g. an outline
+touching the page) is still transparent.

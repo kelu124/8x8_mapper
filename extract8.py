@@ -21,7 +21,9 @@ Method (same rules as pokemap.py):
    (x, y) image position of the top-left of art pixel (0, 0).
 2. Background = transparent alpha, or within `bg_dist` of any `bg` colour
    (default: none if the image has transparency, else the most common
-   colour of the resampled sheet).
+   colour of the resampled sheet). `fill_enclosed` (true or a max area)
+   turns background-coloured areas enclosed inside a sprite back into sprite
+   pixels: white bodies inside an outline, black pupils on a black sheet.
 3. Cut sprites, in art pixels:
    - grid:  {"cols", "rows", "origin": [x, y], "pitch": [px, py], "join"};
             add "tile": [w, h] when sprites sit in exact tiles (cut strict
@@ -36,6 +38,8 @@ Method (same rules as pokemap.py):
    Content larger than 8x8 is centred on a square canvas and nearest-sampled
    to 8x8, with `native_size` recorded.
 5. Palette: greedy merge (`merge`, default 28), max 36 colours per sprite.
+   `despeckle` (a colour distance, e.g. 90) folds JPEG fringe colours used by
+   1-2 pixels of a sprite into an adjacent, similar colour.
 """
 import json
 import sys
@@ -134,6 +138,60 @@ def components(mask, join):
     return boxes
 
 
+def enclosed(bgm, max_area):
+    """Background-coloured pixels not reachable from the sheet edge.
+
+    A flood fill (4-neighbour) from the border through background pixels
+    marks the real page; what it cannot reach is enclosed by a sprite (white
+    body inside an outline on a white page, pupils on a black page). Regions
+    larger than max_area art pixels (true = 64) are left alone."""
+    if max_area is True:
+        max_area = 64
+    reach = np.zeros_like(bgm)
+    reach[0, :], reach[-1, :], reach[:, 0], reach[:, -1] = \
+        bgm[0, :], bgm[-1, :], bgm[:, 0], bgm[:, -1]
+    while True:
+        p = np.pad(reach, 1)
+        grow = (p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]) & bgm
+        new = reach | grow
+        if (new == reach).all():
+            break
+        reach = new
+    out = np.zeros_like(bgm)
+    for ys, xs in components(bgm & ~reach, 0):
+        if len(ys) <= max_area:
+            out[ys, xs] = True
+    return out
+
+
+def despeckle(idx, masks, palette, dist, rare=2):
+    """Fold lossy-compression fringe colours into a neighbouring colour.
+
+    In each sprite, a colour used by at most `rare` pixels is replaced, pixel
+    by pixel, by the colour of the closest-coloured 4-neighbour, if that one is
+    within `dist` (sum of RGB differences) and is not itself rare. Distinct
+    single-pixel details (eyes, highlights) are far from their neighbours and
+    stay."""
+    idx = idx.copy()
+    for i in range(len(idx)):
+        used, counts = np.unique(idx[i][masks[i]], return_counts=True)
+        n = dict(zip(used.tolist(), counts.tolist()))
+        for r, c in zip(*np.nonzero(masks[i])):
+            k = idx[i, r, c]
+            if n[k] > rare:
+                continue
+            best = None
+            for rr, cc in ((r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1)):
+                if 0 <= rr < 8 and 0 <= cc < 8 and masks[i, rr, cc]:
+                    j = idx[i, rr, cc]
+                    d = np.abs(palette[j] - palette[k]).sum()
+                    if j != k and n[j] > rare and d <= dist and (best is None or d < best[0]):
+                        best = (d, j)
+            if best:
+                idx[i, r, c] = best[1]
+    return idx
+
+
 def bbox(ys, xs):
     return xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
 
@@ -189,6 +247,20 @@ def run(key):
     opaque = al >= 128
     for b in bgs:
         opaque &= np.abs(s - np.array(b, float)).sum(-1) > bg_dist
+
+    if cfg.get("fill_enclosed"):
+        bgm = ~opaque & (al >= 128)
+        g = cfg.get("grid", {})
+        if g.get("tile"):        # tiles may touch: flood from each tile's edge
+            (gx, gy), (px, py), (tw, th) = g["origin"], g["pitch"], g["tile"]
+            for r in range(g["rows"]):
+                for c in range(g["cols"]):
+                    x, y = gx + c * px, gy + r * py
+                    sub = bgm[y:y + th, x:x + tw]
+                    if sub.size:
+                        opaque[y:y + th, x:x + tw] |= enclosed(sub, cfg["fill_enclosed"])
+        else:
+            opaque |= enclosed(bgm, cfg["fill_enclosed"])
 
     dbg = np.where(opaque[..., None], s, [255, 0, 255]).astype(np.uint8)
     Image.fromarray(dbg).resize((dbg.shape[1] * 4, dbg.shape[0] * 4),
@@ -248,6 +320,12 @@ def run(key):
 
     palette = build_palette(grids[masks], cfg.get("merge", MERGE_DIST))
     idx = np.abs(grids[..., None, :] - palette).sum(-1).argmin(-1)
+    if cfg.get("despeckle"):
+        idx = despeckle(idx, masks, palette, cfg["despeckle"])
+        keep = np.unique(idx[masks])                 # drop colours now unused
+        remap = np.zeros(len(palette), int)
+        remap[keep] = np.arange(len(keep))
+        palette, idx = palette[keep], remap[idx]
     rgba_pal = np.concatenate([palette, np.full((len(palette), 1), 255)], axis=1)
     names = cfg.get("names") or [None] * len(grids)
     for d in ("png", "png_x16"):

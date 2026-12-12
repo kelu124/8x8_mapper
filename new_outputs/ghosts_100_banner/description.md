@@ -31,8 +31,9 @@ and the title text are masked out.
 outline and uses 1–4 colours (up to 7) in flat pastel and bright hues, on the
 white panel.
 
-**Caveats:** the white panel is treated as transparent, so the white bodies
-of the white ghosts are lost (only outline and features remain). Most
+**Caveats:** the white panel is the background, but white areas enclosed by
+an outline (the white ghost bodies) are kept as white pixels
+(`fill_enclosed`). Most
 sprites also appear in `ghosts_100`, but a few are new (ids 56, 69) and some
 of that sheet are missing (e.g. its red blob, id 43). Only 46 match a
 `ghosts_100` sprite pixel for pixel; the rest differ by a few pixels or

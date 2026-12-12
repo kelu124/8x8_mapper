@@ -30,11 +30,12 @@ each one dressed up or recoloured. They are not grouped by theme:
 **Layout:** 100 sprites, read row by row from a 10 x 10 grid. All cells are
 filled.
 
-**Style and palette:** 58 colours across the sheet. Every sprite has a
-black outline; most use 1–4 colours (up to 7) in flat pastel and bright
+**Style and palette:** 57 colours across the sheet. Every sprite has a
+black outline; most use 2–4 colours (up to 7) in flat pastel and bright
 hues. The page is white.
 
-**Caveats:** the white page is treated as transparent, so the white bodies
-of the many white ghosts (and white details elsewhere) are lost: only the
-black outline and features remain (ids 1, 3–5 have a single colour). Ids 47
+**Caveats:** the white page is the background, but white areas enclosed by
+an outline (the bodies of the white ghosts, eye highlights) are kept as
+white pixels (`fill_enclosed`). White touching the outside of a sprite would
+still be transparent. \1
 and 96 have the same shape in different colours.

@@ -42,7 +42,9 @@ assert len(NAMES) == 151
 SHEETS = {
     "spa-zone_16colors": dict(
         path="art/all-151-gen-1-pokemon-as-8x8-pixel-art-with-16-colors-v0-wfnbxtpk9owf1.webp",
-        cols=12, origin=(10, 10), pitch=(89, 89), cell=10),
+        cols=12, origin=(10, 10), pitch=(89, 89), cell=10,
+        # black eyes/mouths enclosed by a sprite are kept, not made transparent
+        fill_enclosed=True),
     "kanto": dict(
         path="art/6q13qraf7e191.png",
         cols=10, origin=(20, 0), pitch=(100, 100), cell=10),
@@ -162,7 +164,8 @@ def hexcol(c):
 
 
 def process(key, path, count=151, ids=None, names=NAMES, transparent=True,
-            tiled=False, freeform=None, cols=12, merge=MERGE_DIST, **grid):
+            tiled=False, freeform=None, cols=12, merge=MERGE_DIST,
+            fill_enclosed=False, **grid):
     a = np.asarray(Image.open(path).convert("RGB")).astype(float)
     bg = np.median(a.reshape(-1, 3), axis=0)
     ids = ids or list(range(1, count + 1))
@@ -179,6 +182,10 @@ def process(key, path, count=151, ids=None, names=NAMES, transparent=True,
             opaque = np.abs(grids - bg).sum(-1) > BG_DIST      # Nx8x8
         else:
             opaque = np.ones(grids.shape[:3], dtype=bool)
+        if fill_enclosed:
+            from extract8 import enclosed   # lazy: extract8 imports this module
+            for i in range(count):
+                opaque[i] |= enclosed(~opaque[i], 64)
     palette = build_palette(grids[opaque], merge)
     idx = np.abs(grids[..., None, :] - palette).sum(-1).argmin(-1)
 

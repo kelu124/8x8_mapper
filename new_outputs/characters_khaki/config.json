@@ -35,5 +35,6 @@
   56
  ],
  "sheet_cols": 8,
- "merge": 40
+ "merge": 40,
+ "despeckle": 90
 }

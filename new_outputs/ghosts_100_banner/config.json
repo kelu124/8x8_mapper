@@ -50,5 +50,12 @@
    232,
    132
   ]
- ]
+ ],
+ "fill_enclosed": true,
+ "sheet_bg": [
+  150,
+  160,
+  190
+ ],
+ "despeckle": 90
 }

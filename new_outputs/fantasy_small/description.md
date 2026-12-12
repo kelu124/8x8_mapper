@@ -26,7 +26,7 @@ heroes. Most figures face forward and carry a weapon:
 5, 4 and 5 figures), so empty cells are skipped and the contact sheet packs the
 sprites in reading order. The last 4 cells of the contact sheet are empty.
 
-**Style and palette:** 24 colours across the sheet. Sprites use 2–6 colours
+**Style and palette:** 23 colours across the sheet. Sprites use 2–5 colours
 (mostly 3), in a dark, saturated "retro RPG" style: black or grey armour,
 bright eyes, and small weapon details in brown, silver or gold.
 

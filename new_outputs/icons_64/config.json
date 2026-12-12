@@ -1,8 +1,39 @@
 {
  "source": "art/DoJyAHqXgAA1VJm.jpeg",
  "unit": 14.16,
- "offset": [4.01, 12.15],
- "bg": [[0, 0, 0]],
- "grid": {"cols": 8, "rows": 8, "origin": [32, 0], "pitch": [9, 9], "tile": [8, 8]},
- "sheet_cols": 8
+ "offset": [
+  4.01,
+  12.15
+ ],
+ "bg": [
+  [
+   0,
+   0,
+   0
+  ]
+ ],
+ "grid": {
+  "cols": 8,
+  "rows": 8,
+  "origin": [
+   32,
+   0
+  ],
+  "pitch": [
+   9,
+   9
+  ],
+  "tile": [
+   8,
+   8
+  ]
+ },
+ "sheet_cols": 8,
+ "fill_enclosed": true,
+ "sheet_bg": [
+  60,
+  70,
+  110
+ ],
+ "despeckle": 90
 }

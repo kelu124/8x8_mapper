@@ -31,8 +31,10 @@
  "sheet_cols": 5,
  "bg_dist": 30,
  "sheet_bg": [
-  170,
-  170,
+  150,
+  160,
   190
- ]
+ ],
+ "fill_enclosed": true,
+ "despeckle": 90
 }

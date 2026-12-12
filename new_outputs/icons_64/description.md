@@ -30,9 +30,9 @@ gutter between tiles. All cells are filled.
 **Style and palette:** 24 colours across the sheet, close to a basic
 "web-safe" set of saturated primaries (pure red, green, blue, yellow) plus
 greys. Most sprites use 2–6 colours. The framed slot tiles use only 2
-greys. The richest sprite is the Commodore logo (22) with 18 colours, but most
-of those are JPEG fringes on the logo's edges.
+greys. The richest sprite is the rainbow tile (48), with 18 one-pixel colours.
 
-**Caveats:** the background is black, so black pixels inside the sprites
-(Pac-Man ghost eyes, sword outlines, the penguin's body) are transparent.
-The source is a JPEG, so a few sprites keep extra colour fringes.
+**Caveats:** the background is black; black enclosed inside a sprite or
+frame (Pac-Man ghost eyes, the penguin's body, the slot interiors) is kept
+(`fill_enclosed`), black on a sprite's outer edge is transparent. JPEG
+fringe colours are folded into neighbours (`despeckle`).

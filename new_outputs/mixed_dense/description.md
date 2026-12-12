@@ -32,10 +32,11 @@ shifted by one from the source rows. The last cell of the contact sheet is
 empty.
 
 **Style and palette:** 72 colours across the sheet, the most of these four
-sheets. Sprites use 1–17 colours (the silhouettes 32–38 use just black). The
+sheets. Sprites use 1–12 colours (the silhouettes 32–38 use just black). The
 people have small skin-tone faces with two black eyes and full-body clothing.
 
-**Caveats:** the tiles touch, so JPEG bleed from neighbours leaves stray
-fringe colours in some sprites, which pushes their colour counts up (for
-example 65 has 17). The white page is the background, so white details
-(the ghost 39, white clothing) may be partly transparent.
+**Caveats:** the tiles touch, so JPEG bleed from neighbours left stray fringe
+colours; colours used by only 1–2 pixels next to a similar colour are folded
+into it (`despeckle`). White areas enclosed inside a sprite are kept
+(`fill_enclosed`, flooded per tile). The ghost (39) is still mostly hollow:
+its outline is open, so its inside touches the page.

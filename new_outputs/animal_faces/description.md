@@ -20,7 +20,7 @@ small side-view animals:
 **Layout:** 39 sprites, read row by row from a 5 x 8 grid. The last cell is
 empty. The back-arrow button is masked out and is not part of the sprites.
 
-**Style and palette:** 78 colours across the sheet. Each sprite uses 2–10
+**Style and palette:** 76 colours across the sheet. Each sprite uses 2–10
 colours (most 3–6), with soft natural colours, black dot eyes and no outline.
 The heads fill most of the tile; the full-body animals are smaller.
 

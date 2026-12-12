@@ -36,5 +36,6 @@ heads with a small body.
 
 **Caveats:** the source is a small, blurry JPEG, so some colours are
 slightly off and near-duplicate shades remain. The khaki background is
-removed with a wide tolerance (`bg_dist` 40), so khaki or tan pixels
-inside a sprite (e.g. dark tan or brown shades) may be lost.
+removed with a wide tolerance (`bg_dist` 40); a check found only 5 art
+pixels in the uncertain range, all background noise, so no sprite detail
+is lost to it.

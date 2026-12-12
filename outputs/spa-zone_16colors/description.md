@@ -21,11 +21,13 @@ front view, often reduced to a silhouette with one or two details:
 89 px with 10 px per art pixel. The last row holds 7 sprites, then the
 signature.
 
-**Style and palette:** the fixed 16-colour PICO-8 palette. 15 colours are used
-here, since black is the background. Sprites use 1–5 colours each (3.1 on
+**Style and palette:** the fixed 16-colour PICO-8 palette. All 16 colours are used:
+black is the background, but enclosed black is kept. Sprites use 1–5 colours each (3.1 on
 average), as flat fills with no outline. Dark navy and dark grey stand in for
 black on dark Pokémon (Gastly, Onix, Snorlax).
 
-**Caveats:** because the black background is made transparent, any black
-pixel inside a sprite (eyes, mouths, gaps) is transparent too. The sprites
+**Caveats:** black is the background colour. Black enclosed inside a sprite
+(eyes, mouths) is kept (`fill_enclosed`, restored in 25 sprites such as
+Meowth, Kadabra, Chansey and Mewtwo); black on a sprite's outer edge, often
+an eye at the edge of the head, is still transparent. The sprites
 keep their placement inside the 8x8 tile.

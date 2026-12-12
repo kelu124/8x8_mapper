@@ -37,10 +37,10 @@ original exploratory notebook (LANCZOS resize — superseded by `pokemap.py`).
 
 | key | source | layout | notes |
 |---|---|---|---|
-| `spa-zone_16colors` | `all-151-gen-1-…wfnbxtpk9owf1.webp` (r/Pokemonart 1od9l3f) | grid 12 cols, origin (10,10), pitch 89, 10 px/art px | PICO-8 palette; black = background, so black pixels become transparent |
+| `spa-zone_16colors` | `all-151-gen-1-…wfnbxtpk9owf1.webp` (r/Pokemonart 1od9l3f) | grid 12 cols, origin (10,10), pitch 89, 10 px/art px | PICO-8 palette; black = background; enclosed black (eyes) kept via `fill_enclosed` |
 | `kanto` | `6q13qraf7e191.png` (r/PixelArt uwmud1) | grid 10 cols, origin (20,0), pitch 100, 10 px/art px | lossless original of `kanto-pokémon-sprites-8x8-v0-6q13qraf7e191.webp`; 40 colours |
 | `paldea` | `images.jpeg` | 12x12 opaque tiles, found from dark gutters | 139 tiles ≠ 120 Gen 9 Pokémon → numbered, `name: null`; small JPEG, `merge=70` |
-| `alt151` | `e483328b4a83dc325eac4f3f459d20d7.jpg` | free-form, 8 px/art px, row band every 10 art px | sprites up to 13x9, cut per row then centred + nearest-sampled to 8x8; no Krabby/Kingler (149 entries, keyed by Pokédex id); white parts (Seel, Dewgong, Goldeen) lost on white page; rows 7, 9, 11 use hand-set `cuts` |
+| `alt151` | `e483328b4a83dc325eac4f3f459d20d7.jpg` | free-form, 8 px/art px, row band every 10 art px | sprites up to 13x9, cut per row then centred + nearest-sampled to 8x8; no Krabby/Kingler (149 entries, keyed by Pokédex id); white parts (Seel, Dewgong, Goldeen) lost on white page — no outline and exactly #ffffff like the page, so unrecoverable; rows 7, 9, 11 use hand-set `cuts` |
 
 ## Other sheets (`new_outputs/`)
 
@@ -49,20 +49,20 @@ original exploratory notebook (LANCZOS resize — superseded by `pokemap.py`).
 | `4apd_cute_items` | `4apd2lzlv1c61.jpg` | 113 | 8x8 tiles, checker bg |
 | `cute_items_webp` | `cute-8x8-…4apd2lzlv1c61.webp` | 113 | smaller copy of the above |
 | `animal_faces` | `9e5e0088…f76e9.jpg` | 39 | grid; back-arrow button masked |
-| `characters_100` | `g8ypig6ybwl41.png` | 100 | grid; black bg (black pixels lost); signature masked |
+| `characters_100` | `g8ypig6ybwl41.png` | 100 | grid; black bg, enclosed black kept; signature masked |
 | `characters_36` | `dcwfpgm-….png` | 36 | 8x8 tiles, alpha bg |
 | `characters_grey` | `capture_0.png` | 80 | 8x8 tiles; bottom row cut off in the source |
 | `characters_khaki` | `images (1).jpeg` | 56 | 8x8 tiles |
 | `emoji_animals` / `emoji_people` / `emoji_travel` | `animals-and-nature.jpeg`, `people.jpeg`, `travel-and-places.jpeg` (really PNGs) | 116 / 181 / 52 | unit 1, 8x8 tiles, alpha bg |
 | `fantasy_small` | `101dd7f8…31333.jpg` | 32 | grid, fractional pitch |
 | `farm_animals_16` | `ql9z0pp2s2aa1.png` | 16 | grid |
-| `ghosts_100` | `100-8x8-…ghosts….webp` | 100 | 8x8 tiles; white fills lost on the white page |
+| `ghosts_100` | `100-8x8-…ghosts….webp` | 100 | 8x8 tiles; white bodies kept via `fill_enclosed` |
 | `ghosts_100_banner` | `IVeOJO7G….png` | 96 | grid; backdrop + title masked; 96, not 100 |
 | `hlvlwk_characters` | `hlvlwk2khli61.jpg` | 72 | grid; 1 sprite 9 wide, forced |
-| `icons_64` | `DoJyAHqXgAA1VJm.jpeg` | 64 | 8x8 tiles, black bg |
+| `icons_64` | `DoJyAHqXgAA1VJm.jpeg` | 64 | 8x8 tiles, black bg, enclosed black kept, despeckled |
 | `images_png_animals` | `images.png` | 16 | grid (cells 10 px, sprites ≤ 9) |
 | `invaders_16` / `invaders_16_small` | `1000_F_86554402….jpg`, `collection-funny-retro-monsters….webp` | 16 / 16 | 8x8 tiles; identical results |
-| `mixed_dense` | `70ac1b16….jpg` | 103 | 8x8 tiles; tile 40 is a white ghost, mostly lost |
+| `mixed_dense` | `70ac1b16….jpg` | 103 | 8x8 tiles, despeckled; tile 40 ghost hollow (open outline) |
 
 Not processed: `g8ypig6ybwl41 (1).png` (byte-identical copy) and
 `kanto-pokémon-…webp` (lossy copy of `kanto`).

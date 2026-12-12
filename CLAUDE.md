@@ -48,7 +48,12 @@ format. Pipeline details, sheet layouts and gotchas are in
 9. Background: alpha only for transparent images (the colour under
    transparent pixels is meaningless); otherwise list every background colour
    (checkerboards, panels, borders) and lower `bg_dist` (~30) when pale sprite
-   colours sit close to a white page.
+   colours sit close to a white page. Use `fill_enclosed` to keep
+   background-coloured areas enclosed by a sprite (white bodies inside an
+   outline, black pupils on a black sheet); in tile mode it floods per tile.
+   Use `despeckle` (~90) on lossy sources to fold 1–2-pixel fringe colours
+   into an adjacent similar colour. Check the result on a contrasting
+   `sheet_bg`: white-on-white or black-on-black hides mistakes.
 10. Non-sprite elements (buttons, titles, signatures, watermarks) are removed
     with `mask_out`/`skip`, never left in the data.
 
