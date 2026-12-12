@@ -31,6 +31,7 @@ original exploratory notebook (LANCZOS resize — superseded by `pokemap.py`).
   `sprites_8x8.json` (`{source, format, sheet_palette, sprites}`, all
   `name: null`), `png/NNN.png`, `png_x16/`, `sheet.png`, and
   `art_pixels.png` (sheet at 1 px per art px, background in magenta).
+- Every sheet folder (both trees) has a `description.md` of its content.
 
 ## Pokémon sheets (`outputs/`)
 
@@ -39,7 +40,7 @@ original exploratory notebook (LANCZOS resize — superseded by `pokemap.py`).
 | `spa-zone_16colors` | `all-151-gen-1-…wfnbxtpk9owf1.webp` (r/Pokemonart 1od9l3f) | grid 12 cols, origin (10,10), pitch 89, 10 px/art px | PICO-8 palette; black = background, so black pixels become transparent |
 | `kanto` | `6q13qraf7e191.png` (r/PixelArt uwmud1) | grid 10 cols, origin (20,0), pitch 100, 10 px/art px | lossless original of `kanto-pokémon-sprites-8x8-v0-6q13qraf7e191.webp`; 40 colours |
 | `paldea` | `images.jpeg` | 12x12 opaque tiles, found from dark gutters | 139 tiles ≠ 120 Gen 9 Pokémon → numbered, `name: null`; small JPEG, `merge=70` |
-| `alt151` | `e483328b4a83dc325eac4f3f459d20d7.jpg` | free-form, 8 px/art px, row band every 10 art px | sprites up to 13x9, cut per row then centred + nearest-sampled to 8x8; no Krabby/Kingler (149 entries, keyed by Pokédex id); white parts (Seel, Dewgong) lost on white page; rows 7, 9, 11 use hand-set `cuts` |
+| `alt151` | `e483328b4a83dc325eac4f3f459d20d7.jpg` | free-form, 8 px/art px, row band every 10 art px | sprites up to 13x9, cut per row then centred + nearest-sampled to 8x8; no Krabby/Kingler (149 entries, keyed by Pokédex id); white parts (Seel, Dewgong, Goldeen) lost on white page; rows 7, 9, 11 use hand-set `cuts` |
 
 ## Other sheets (`new_outputs/`)
 

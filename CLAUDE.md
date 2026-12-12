@@ -75,3 +75,8 @@ Keep it consistent with the extracted sets:
   to `main`.
 - Names follow National Pokédex order.
 - When a source doesn't fit the 8x8 model, ask the user before forcing it.
+- Every sheet folder gets a `description.md` describing what the sheet
+  depicts (title, Source, Content, Layout, Style and palette, Caveats; see
+  `new_outputs/4apd_cute_items/description.md`). A Stop hook
+  (`.claude/hooks/check_descriptions.sh`, wired in `.claude/settings.json`)
+  blocks finishing a turn while any sheet folder lacks one.
