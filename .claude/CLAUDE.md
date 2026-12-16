@@ -33,6 +33,12 @@ original exploratory notebook (LANCZOS resize — superseded by `pokemap.py`).
   `art_pixels.png` (sheet at 1 px per art px, background in magenta).
 - Every sheet folder (both trees) has a `description.md` of its content.
 
+- `usecase/<name>/` — projects that use the sprites, each with a `README.md`.
+  `pokemon_8x8`: Arduino sketch for the Waveshare ESP32-S3-Matrix, a random
+  `alt151` sprite every 20 s. Its `sprites.h` is generated: after changing
+  `outputs/alt151/`, rerun `make_sprites.py` then `test_display.py` there.
+- `TODO.md` — open work; keep it up to date.
+
 ## Pokémon sheets (`outputs/`)
 
 | key | source | layout | notes |
@@ -84,6 +90,9 @@ Not processed: `g8ypig6ybwl41 (1).png`, `images (2).jpeg` and
 - Sample the centre of each art pixel (median), never resize-blur; webp/JPEG
   artefacts are removed by palette merging (`MERGE_DIST`, per-sheet `merge`).
 - Names assume standard National Pokédex order.
+
+- "Black" in the extracted sets is rarely `#000000` (`alt151` `#030104`,
+  `spa-zone` `#020101`): test for near-black, not equality.
 
 ## Working preferences
 
